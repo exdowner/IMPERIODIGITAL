@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMPÉRIO DIGITAL | Brando01Digital</title>
+    <style>
+        :root {
+            --primary: #00ff88;
+            --primary-dark: #00bd65;
+            --bg: #050505;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border: rgba(0, 255, 136, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: white;
+            overflow-x: hidden;
+            background: radial-gradient(circle at 50% -20%, #004d2c 0%, #050505 50%);
+        }
+
+        /* Efeito de linhas no fundo (Grid) */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image: linear-gradient(var(--border) 1px, transparent 1px), 
+                              linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.05;
+            z-index: -1;
+        }
+
+        /* Header */
+        nav {
+            height: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 900;
+            letter-spacing: 5px;
+            color: var(--primary);
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 120px 5% 60px;
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            background: rgba(0, 255, 136, 0.1);
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            border: 1px solid var(--primary);
+            display: inline-block;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5.5rem);
+            font-weight: 900;
+            line-height: 0.9;
+            margin-bottom: 30px;
+            letter-spacing: -2px;
+        }
+
+        .hero h1 span {
+            color: transparent;
+            -webkit-text-stroke: 1px var(--primary);
+            display: block;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #ccc;
+            max-width: 700px;
+            margin: 0 auto 50px;
+        }
+
+        /* Botão Ultra Foda */
+        .btn-box {
+            position: relative;
+            display: inline-block;
+        }
+
+        .btn-main {
+            background: var(--primary);
+            color: black;
+            padding: 25px 60px;
+            font-size: 1.2rem;
+            font-weight: 900;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+        }
+
+        .btn-main::after {
+            content: "";
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.6), transparent);
+            transform: rotate(45deg);
+            animation: scan 3s infinite;
+        }
+
+        @keyframes scan {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .btn-main:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 50px rgba(0, 255, 136, 0.6);
+        }
+
+        /* Grid de Conteúdo */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 80px 10%;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 40px;
+            border-radius: 20px;
+            position: relative;
+            transition: 0.4s;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .card:hover {
+            border-color: var(--primary);
+            background: rgba(0, 255, 136, 0.05);
+            transform: translateY(-10px);
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 5px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transition: 0.4s;
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .card p {
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            padding: 100px 5%;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
+        .contact-btn {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: block;
+            margin-top: 20px;
+        }
+
+        /* Animação Inicial */
+        .anim {
+            opacity: 0;
+            transform: translateY(40px);
+            animation: appear 1s ease forwards;
+        }
+
+        @keyframes appear {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">IMPÉRIO DIGITAL</div>
+    </nav>
+
+    <main class="hero">
+        <div class="badge anim" style="animation-delay: 0.2s;">Método Brando01Digital</div>
+        <h1 class="anim" style="animation-delay: 0.4s;">
+            ESTRATÉGIAS DE <span>ELITE DIGITAL</span>
+        </h1>
+        <p class="anim" style="animation-delay: 0.6s;">
+            Não é sorte, é engenharia. O sistema validado para criar, escalar e dominar o mercado digital começando do absoluto zero.
+        </p>
+        
+        <div class="btn-box anim" style="animation-delay: 0.8s;">
+            <a href="SEU_LINK_AQUI" class="btn-main">Quero entrar no Império</a>
+        </div>
+    </main>
+
+    <section class="grid">
+        <div class="card anim" style="animation-delay: 1s;">
+            <h3>01. Tráfego</h3>
+            <p>Esqueça cliques inúteis. Aprenda a comprar dados e transformá-los em ROI positivo todos os dias.</p>
+        </div>
+        <div class="card anim" style="animation-delay: 1.2s;">
+            <h3>02. Copywriting</h3>
+            <p>O poder de converter estranhos em clientes através de scripts psicológicos altamente persuasivos.</p>
+        </div>
+        <div class="card anim" style="animation-delay: 1.4s;">
+            <h3>03. Escala</h3>
+            <p>Sair do amadorismo. Automatize seus processos e faça o sistema trabalhar enquanto você foca na estratégia.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>Ainda tem dúvidas? Fale com nosso suporte:</p>
+        <a href="https://wa.me/554796084319" class="contact-btn">+55 47 9608-4319</a>
+        <p style="margin-top: 50px; opacity: 0.3; font-size: 0.8rem;">
+            © 2026 BRANDO01DIGITAL - IMPÉRIO DIGITAL. TODOS OS DIREITOS RESERVADOS.
+        </p>
+    </footer>
+
+</body>
+</html>
